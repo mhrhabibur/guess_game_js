@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess Game</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            background: rgb(169, 166, 166);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: none;
+        }
+
+       
+        button:hover {
+            background-color: #666;
+            color: #fff;
+        }
+
+        #result {
+            min-height: 20px;
+            /* Prevents layout jump */
+            color: #333;
+        }
+
+        .attempts {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h3>Guess a number (1 - 10)</h3>
+
+
+        <div class="attempts">Life used: <span id="count">0</span>/3</div>
+
+        <h3 id="result">Good Luck!</h3>
+
+        <input type="number" id="number" placeholder="Enter Number">
+
+        <button id="btn" onclick="submitGuess()">Submit Guess</button>
+        <button id="reset" onclick="resetGame()">Reset Game</button>
+    </div>
+
+    <script>
+  
+        let currentAttempts = 0;
+        const maxAttempts = 3;
+    
+        let targetNum = Math.floor(Math.random() * 10) + 1;
+
+        const resultDisplay = document.getElementById('result');
+        const countDisplay = document.getElementById('count');
+        const inputField = document.getElementById('number');
+        const submitBtn = document.getElementById('btn');
+        const resetBtn = document.getElementById('reset');
+
+        function submitGuess() {
+            resetBtn.disabled = false;
+            let userGuess = inputField.value;
+
+            if (userGuess === "" || userGuess < 1 || userGuess > 10) {
+                resultDisplay.innerHTML = "Please enter a valid number (1-10)";
+                resultDisplay.style.color = "orange";
+                return;
+            }
+
+            currentAttempts++;
+            countDisplay.innerHTML = currentAttempts;
+
+            if (userGuess == targetNum) {
+                gameWin();
+            } else {
+                if (currentAttempts >= maxAttempts) {
+                    gameLose();
+                } else {
+                    resultDisplay.innerHTML = "Wrong! Try again.";
+                    resultDisplay.style.color = "red";
+                    inputField.value = ""; 
+                    inputField.focus();   
+                }
+            }
+        }
+
+    
+        function gameWin() {
+            resultDisplay.innerHTML = "🎉 Congratulations! You won!";
+            resultDisplay.style.color = "green";
+            submitBtn.disabled = true; 
+        }
+
+        function gameLose() {
+            resultDisplay.innerHTML = "💀 Game Over! The number was " + targetNum;
+            resultDisplay.style.color = "red";
+            submitBtn.disabled = true; 
+        }
+
+        function resetGame() {
+          
+            currentAttempts = 0;
+            targetNum = Math.floor(Math.random() * 10) + 1;
+
+
+            countDisplay.innerHTML = "0";
+            resultDisplay.innerHTML = "New game started!";
+            resultDisplay.style.color = "black";
+            inputField.value = "";
+            submitBtn.disabled = false;
+            resetBtn.disabled = true;
+        }
+    </script>
+</body>
+
+</html>
